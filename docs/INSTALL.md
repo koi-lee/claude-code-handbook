@@ -6,6 +6,8 @@ This procedure was used on Debian 13 ARM64. Review every command. Sudo changes g
 
 Source / 来源 / 來源：[Anthropic Linux installation](https://code.claude.com/docs/en/desktop-linux)。Follow current vendor documentation if it changes. 官方流程更新后应重新核对。官方流程更新後應重新核對。
 
+Read [Agent execution checklist](AGENT-RUNBOOK.md) for prerequisites and stop conditions. 每段执行后检查结果；失败后不要继续下一段。If a command fails, stop before the next block.
+
 ## 1. Check architecture / 检查架构 / 檢查架構
 
 ```bash
@@ -51,6 +53,11 @@ This variant omits optional Cowork virtualization packages and explicitly includ
 
 ```bash
 sudo apt-get -s install --no-install-recommends claude-desktop gnome-keyring
+```
+
+Review the proposed changes before continuing. 先阅读模拟结果；若将删除已有软件或存在依赖错误，停止。請先閱讀模擬結果，有移除套件或相依錯誤時停止。
+
+```bash
 sudo apt-get install --no-install-recommends claude-desktop gnome-keyring
 ```
 

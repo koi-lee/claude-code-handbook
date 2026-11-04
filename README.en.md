@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-[Read online](https://docs.siheai.uk/en/) · [Installation commands](docs/INSTALL.md) · [Read-only environment check](scripts/check-environment.sh)
+[**Start from zero**](docs/START-HERE.en.md) · [Read online](https://docs.siheai.uk/en/) · [Installation commands](docs/INSTALL.md) · [Read-only environment check](scripts/check-environment.sh)
 
 A practical record of setting up Claude tools, starting with a separate Linux workspace on an Apple Silicon Mac. For readers who want reproducible steps, troubleshooting, and a clear distinction between the different tools.
 
@@ -15,11 +15,23 @@ A practical record of setting up Claude tools, starting with a separate Linux wo
 By [Koi Lee / Koi的AI转型手记](https://github.com/koi-lee)
 Test record: November 4, 2026
 
-I wanted to keep my everyday Mac development environment while giving Claude a separate workspace. Browser chat inside the VM was a start, but I also wanted a standalone client and a place to explore local development workflows.
+I use my Mac for everyday work and development. When using Claude in mainland China, I encountered a message saying that my country or region was not supported. I then started managing Claude in a separate environment, reducing overlap with existing Mac proxy settings, browser sessions and development configuration.
 
-I installed the official ARM64 Claude Desktop app in Debian under UTM, completed email sign-in, and received a real chat response. This guide covers the installation, keyring prompt, browser-to-app callback, and the checks still outstanding.
+I created a Linux workspace in UTM, started with web chat, and then installed official Claude Desktop. Email sign-in and actual chat worked in the current environment. This guide covers setup, network checks, installation and sign-in, and includes a first Claude Code exercise.
 
-**A VM separates an environment. A successful sign-in proves that sign-in worked. Neither establishes account eligibility or guarantees long-term access.**
+**Isolation reduces configuration mixing; it does not change service eligibility or guarantee continued access. Claude Code CLI is installed, but its sign-in and real project execution remain unverified here.**
+
+## Before you start
+
+**New to this setup? Read [Start from zero](docs/START-HERE.en.md)** for UTM, Debian, guest networking, Desktop and an optional CLI exercise. This page retains the tested Desktop record; new documentation-based steps are marked separately.
+
+1. Check architecture inside Linux: expect `arm64`, not a Mac terminal.
+2. Check the official Claude page in the same guest browser. Reachability and account eligibility are separate checks; fix network access first if needed.
+3. Follow [installation commands](docs/INSTALL.md), then launch as a regular Linux user.
+4. Set the keyring password yourself, verify your email, and choose **Open Link**.
+5. Send a message and receive a reply, then test quitting and reopening.
+
+For CLI programming, continue to [Start from zero, section 7](docs/START-HERE.en.md) for plan checks, sign-in and the acceptance exercise; that route remains unverified here. Agents should first read the [execution checklist](docs/AGENT-RUNBOOK.md).
 
 ## What you get
 
@@ -29,7 +41,6 @@ I installed the official ARM64 Claude Desktop app in Debian under UTM, completed
 - A checklist that separates “installed” from “usable for a project”.
 - A local, read-only diagnostic script that does not collect credentials.
 
-Star the repository to bookmark it. [Follow @koi-lee](https://github.com/koi-lee) for my AI development work; following a person and starring a repository are different actions.
 
 ## Tested state
 
@@ -90,6 +101,12 @@ The guest still depends on the host and upstream network. A TUN switch alone doe
 
 This repository does not provide region spoofing, account-ban workarounds, CAPTCHA bypasses, or proxy-purchasing instructions. Use services only when eligible. Date caveat: on the research date, the [Supported Regions page](https://www.anthropic.com/legal/supported-regions) displayed an effective date of November 12, 2026, after this test. The [October 8 announcement](https://www.anthropic.com/news/2026-usage-policy-update) explains the schedule. Do not mislabel a future-dated version as already effective on November 4.
 
+### VPS used in this test
+
+The guest uses **Evoxt Kuala Lumpur, VM-0.5, 500GB/month**. RackNerd serves my separate Mac setup. Sign-in and chat worked, but speed was disappointing and the allowance was small for my needs; this is not a blanket purchase recommendation. A new IP or route needs its own testing.
+
+[Evoxt referral link](https://console.evoxt.com/aff.php?aff=5503)
+
 ## 4. Install the official ARM64 app
 
 Use the shared [INSTALL.md](docs/INSTALL.md) command sequence. Keeping commands in one file prevents translation drift.
@@ -104,17 +121,7 @@ Because this guest lacks KVM, the optional nested-virtualization components were
 
 “Choose password for new keyring” asks you to create a Linux keyring password to protect saved credentials. It is not a request for your Claude account password. You may choose whether it matches your Linux login password. Do not leave it blank to bypass encryption.
 
-Suggested password-manager entry:
-
-| Field | Example |
-| --- | --- |
-| Title | UTM · Claude Linux · Default Keyring |
-| Username | Your Linux username |
-| Password | The keyring password you actually created |
-| Website | Leave blank |
-| Notes | Linux keyring; distinct from Claude account password |
-
-Replace any automatically suggested password with the one actually used. Keep passwords, login links, and verification codes private.
+Save the password you actually set in your password manager, for example as `UTM · Claude Linux · Default Keyring`, with your Linux username. Do not save a different auto-generated password by mistake.
 
 ## 6. Complete email sign-in
 
@@ -125,6 +132,14 @@ Replace any automatically suggested password with the one actually used. Keep pa
 5. Check the account, plan, and history in Desktop. Send a harmless test message and confirm an actual reply.
 
 If a link expires, request a new one in Desktop rather than repeatedly opening old messages. Authentication belongs to the account owner; do not import session cookies from another browser.
+
+![Actual screenshot: Firefox asks to open Claude. Choose Open Link.](assets/01-open-link.png)
+
+Actual screenshot: Firefox asks to open Claude. Choose Open Link.
+
+![Actual screenshot: Desktop home after sign-in. Send a message to verify chat separately.](assets/02-desktop-home.png)
+
+Actual screenshot: Desktop home after sign-in. Send a message to verify chat separately.
 
 ## 7. Two issues encountered
 
@@ -147,6 +162,8 @@ In this Linux desktop, the top taskbar and Alt + Tab switch guest apps. macOS Co
 Run the [local environment checker](scripts/check-environment.sh) inside Linux:
 
 ```bash
+git clone https://github.com/koi-lee/claude-code-handbook.git
+cd claude-code-handbook
 bash scripts/check-environment.sh
 ```
 
@@ -170,6 +187,6 @@ This is an original case study, not a translated transcript. The video, its scre
 
 When reporting a problem, include OS, architecture, failing step, and a redacted error. Never include email addresses, tokens, cookies, node URLs, keys, or a complete VM image.
 
-If this saved you debugging time, Star it. For my AI coding and product experiments, [follow Koi Lee](https://github.com/koi-lee). No fixed update schedule or future feature is promised.
+If this saved you debugging time, Star it. For my AI coding and product experiments, [follow Koi Lee](https://github.com/koi-lee).
 
 Documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original scripts: [MIT](LICENSE). Preserve attribution and indicate changes when reusing the article. Third-party works are excluded; see [NOTICE](NOTICE.md).

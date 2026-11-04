@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-[線上閱讀](https://docs.siheai.uk/zh-tw/) · [安裝指令](docs/INSTALL.md) · [唯讀環境檢查](scripts/check-environment.sh)
+[**從零開始：完整安裝路線**](docs/START-HERE.zh-TW.md) · [線上閱讀](https://docs.siheai.uk/zh-tw/) · [安裝指令](docs/INSTALL.md) · [唯讀環境檢查](scripts/check-environment.sh)
 
 從 Mac 上的獨立 Linux 工作臺開始，記錄 Claude 工具的安裝、設定與使用證據。提供給希望分清工具入口、重現步驟並排查問題的讀者。
 
@@ -15,11 +15,23 @@
 作者：[Koi的AI转型手记 / Koi Lee](https://github.com/koi-lee)
 實測記錄日期：2026-11-04
 
-我想在 Mac 上保留日常開發環境，再給 Claude 準備一個獨立工作臺。最初只在虛擬機器裡用網頁版，後來發現，我更需要一個有獨立視窗、能繼續探索本地開發工作流程程的用戶端。
+我的日常工作和開發都在 Mac 上。在大陸使用 Claude 時，我曾遇到「所在國家或地區不受支援」的提示。因此，我開始單獨管理 Claude 的使用環境，避免與 Mac 既有的網路代理、瀏覽器狀態和開發設定混在一起。
 
-這次我在 UTM 的 Debian ARM64 虛擬機器中，安裝了官方 Claude Desktop，透過電子信箱完成登入，並收到了實際聊天回覆。這篇整理安裝過程、金鑰環和登入回跳等問題，也說明還有哪些沒測完。
+我在 UTM 中建立獨立 Linux 工作臺，先用網頁版，再安裝官方 Claude Desktop；目前環境已完成電子信箱登入與實際聊天。本教學記錄環境準備、網路檢查、安裝和登入，並提供 Claude Code 的首個程式任務練習。
 
-**虛擬機器隔離的是工作環境；登入成功證明的是這次登入。它們都不能證明長期不封號，也不能替代服務的地區和帳號要求。**
+**環境隔離用於減少設定混用，不能改變服務的地區及帳號要求，也不保證長期可用。Claude Code CLI 已安裝，登入與實際專案任務仍待驗證。**
+
+## 開始前：你需要準備什麼
+
+**首次安裝請先讀[從零開始](docs/START-HERE.zh-TW.md)**：涵蓋 UTM、Debian 桌面、來賓網路、Desktop 與可選 CLI 練習。下文保留已完成的 Desktop 實測，新增路線及未驗證部分另行標註。
+
+1. 在 Linux 內檢查架構，預期為 `arm64`，勿在 Mac 終端執行。
+2. 在同一虛擬機器的瀏覽器確認能開啟官方 Claude 頁面。網路可達與帳號資格須分開檢查；網路不通先處理網路。
+3. 按[安裝指令](docs/INSTALL.md)安裝，以一般 Linux 使用者啟動。
+4. 本人設定金鑰環、完成郵件驗證，點選 **Open Link** 返回應用程式。
+5. 傳送訊息收到回覆，再檢查退出重開是否保留登入。
+
+要用 CLI 寫程式？前往[從零開始第 7 節](docs/START-HERE.zh-TW.md)完成登入及檔案練習；此部分尚未實測。交給 Agent 時，先讀[執行檢查表](docs/AGENT-RUNBOOK.md)。
 
 ## 這份開源記錄能幫你什麼
 
@@ -29,7 +41,6 @@
 - 用一張驗收清單區分安裝成功、能聊天和能做專案。
 - 用唯讀指令碼檢查本地環境，不收集帳號、Cookie 或節點金鑰。
 
-覺得有用，可以 Star 收藏；想看我的 AI 開發實踐，可以[關注 GitHub @koi-lee](https://github.com/koi-lee)。Star 是收藏倉庫，Follow 才是關注作者。
 
 ## 先看實際完成到了哪裡
 
@@ -90,6 +101,12 @@ flowchart LR
 
 本倉庫不提供節點購買、地區偽裝、驗證碼繞過或封禁規避操作。應在符合服務條件的情況下使用。另需注意：核對當天，[地區政策頁面](https://www.anthropic.com/legal/supported-regions)標註生效日為2026-11-12，晚於本次實測日期；[10月8日公告](https://www.anthropic.com/news/2026-usage-policy-update)說明了更新安排，不能把未來版本誤標為當天已經生效。
 
+### 本次使用的 VPS
+
+虛擬機器使用 **Evoxt 吉隆坡 VPS，VM-0.5，每月 500GB 流量**。Mac 日常環境的 RackNerd 是另一台伺服器。本次能登入及聊天，但速度不理想，流量也不夠我的日常需求，不據此建議所有讀者購買；新 IP 與線路須另測。
+
+[Evoxt 推廣連結](https://console.evoxt.com/aff.php?aff=5503)
+
 ## 4. 安裝官方 ARM64 用戶端
 
 完整命令放在 [INSTALL.md](docs/INSTALL.md)，三種語言共用一個命令來源，避免翻譯後命令不一致。
@@ -106,17 +123,7 @@ flowchart LR
 
 這是給 Linux 金鑰環新設定密碼，用於保護儲存的登入憑據。它不是 Claude 帳號密碼；是否與 Linux 登入密碼相同，由本人選擇。不要設空密碼來跳過加密。
 
-我將它單獨儲存在密碼管理器中，建議這樣命名：
-
-| 欄位 | 示例 |
-| --- | --- |
-| 標題 | UTM · Claude Linux · Default Keyring |
-| 使用者名稱 | 你的 Linux 使用者名稱 |
-| 密碼 | 本人剛設定的金鑰環密碼 |
-| 網站 | 留空 |
-| 備註 | Linux 金鑰環；與 Claude 帳號密碼區分 |
-
-密碼管理器若預填了隨機密碼，必須替換成實際設定的那個。不要把密碼、登入連結、驗證碼發給別人。
+將實際設定的密碼存入密碼管理器，標題可填 `UTM · Claude Linux · Default Keyring`，使用者名稱填 Linux 使用者。勿誤存管理器自動產生的另一組密碼。
 
 ## 6. 電子信箱驗證後，回到桌面端
 
@@ -127,6 +134,14 @@ flowchart LR
 5. 回到桌面應用，檢查帳號名稱、套餐和歷史會話，再發一條不含隱私的測試訊息。
 
 登入連結可能過期。失效時回到用戶端重新請求一次，不連續反覆點選舊郵件。身份驗證由帳號本人完成，不匯入其他瀏覽器的 Cookie。
+
+![實際截圖：Firefox 詢問是否開啟 Claude，點選右下角 Open Link。](assets/01-open-link.png)
+
+實際截圖：Firefox 詢問是否開啟 Claude，點選右下角 Open Link。
+
+![實際截圖：返回 Desktop 首頁。首頁表示已登入；仍須傳送訊息驗證聊天。](assets/02-desktop-home.png)
+
+實際截圖：返回 Desktop 首頁。首頁表示已登入；仍須傳送訊息驗證聊天。
 
 ## 7. 我遇到的兩個問題
 
@@ -149,6 +164,8 @@ Linux 桌面頂部工作列可切換 Firefox 與 Claude；Alt + Tab 切換來賓
 可在 Linux 內執行本倉庫的 [唯讀環境診斷指令碼](scripts/check-environment.sh)：
 
 ```bash
+git clone https://github.com/koi-lee/claude-code-handbook.git
+cd claude-code-handbook
 bash scripts/check-environment.sh
 ```
 
@@ -172,6 +189,6 @@ bash scripts/check-environment.sh
 
 復現時歡迎提供系統版本、架構、失敗步驟和**脫敏後的錯誤資訊**。請勿提交電子信箱、驗證碼、Cookie、節點連結、金鑰或整機映象。
 
-如果這份記錄節省了你的排查時間，歡迎 Star；想看我繼續記錄 AI 程式設計和產品實踐，歡迎[關注 Koi Lee](https://github.com/koi-lee)。這裡只列出已完成的測試，不承諾固定更新頻率或未來功能。
+如果這份記錄節省了你的排查時間，歡迎 Star；想看我繼續記錄 AI 程式設計和產品實踐，歡迎[關注 Koi Lee](https://github.com/koi-lee)。
 
 文件使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原創指令碼使用 [MIT](LICENSE)。轉載需保留作者、來源連結並標註修改；第三方作品不納入本倉庫授權。詳見 [NOTICE](NOTICE.md)。

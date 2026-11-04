@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-[在线阅读](https://docs.siheai.uk/zh-cn/) · [安装命令](docs/INSTALL.md) · [只读环境检查](scripts/check-environment.sh)
+[**从零开始：完整安装路线**](docs/START-HERE.md) · [在线阅读](https://docs.siheai.uk/zh-cn/) · [安装命令](docs/INSTALL.md) · [只读环境检查](scripts/check-environment.sh)
 
 从 Mac 上的独立 Linux 工作台开始，记录 Claude 工具的安装、配置与使用证据。面向希望分清工具入口、复现步骤并排查问题的读者。
 
@@ -15,11 +15,25 @@
 作者：[Koi的AI转型手记 / Koi Lee](https://github.com/koi-lee)
 实测记录日期：2026-11-04
 
-我想在 Mac 上保留日常开发环境，再给 Claude 准备一个独立工作台。最初只在虚拟机里用网页版，后来发现，我更需要一个有独立窗口、能继续探索本地开发工作流的客户端。
+我的日常工作和开发都在 Mac 上。在大陆使用 Claude 时，我曾遇到“所在国家或地区不受支持”的提示。这让我开始单独管理 Claude 的使用环境，避免与 Mac 已有的网络代理、浏览器状态和开发配置混在一起。
 
-这次我在 UTM 的 Debian ARM64 虚拟机中，安装了官方 Claude Desktop，通过邮箱完成登录，并收到了实际聊天回复。这篇整理安装过程、密钥环和登录回跳等问题，也说明还有哪些没测完。
+我在 UTM 中建立了独立 Linux 工作台，先用网页版，再安装官方 Claude Desktop；当前环境已完成邮箱登录和实际聊天。本教程记录环境准备、网络检查、安装与登录，并提供 Claude Code 的首个代码任务练习。
 
-**虚拟机隔离的是工作环境；登录成功证明的是这次登录。它们都不能证明长期不封号，也不能替代服务的地区和账号要求。**
+**环境隔离用于减少配置混用，不能改变服务的地区和账号要求，也不保证长期可用。Claude Code CLI 已安装，登录与真实项目任务仍待验证。**
+
+## 开始前：你需要准备什么
+
+**第一次安装请先读[从零开始](docs/START-HERE.md)**：包括 UTM、Debian 桌面、来宾网络、Desktop 和可选 CLI 练习。下文保留已完成的 Desktop 实测，新增路线与未验证部分分别标注。
+
+1. 在 Linux 中检查架构：应为 `arm64`，不是 Mac 的终端。
+2. 在同一虚拟机的浏览器里确认能访问官方 Claude 页面。页面可达与账号可用分开检查；网络不通先处理网络。
+3. 按 [安装命令](docs/INSTALL.md) 安装，以普通 Linux 用户启动。
+4. 本人设置密钥环、完成邮件验证，点击 **Open Link** 返回应用。
+5. 发消息收到回复后，再检查退出重开是否保留登录。
+
+想用 Claude Code 编程？前往[从零开始第 7 节](docs/START-HERE.md)，完成本人登录和文件任务；这部分尚未实测，不把桌面端安装当作 CLI 完成。
+
+给 Agent 执行时，先读 [执行检查表](docs/AGENT-RUNBOOK.md)；步骤有停止条件，登录与密码由本人处理。
 
 ## 这份开源记录能帮你什么
 
@@ -29,7 +43,6 @@
 - 用一张验收清单区分安装成功、能聊天和能做项目。
 - 用只读脚本检查本地环境，不收集账号、Cookie 或节点密钥。
 
-觉得有用，可以 Star 收藏；想看我的 AI 开发实践，可以[关注 GitHub @koi-lee](https://github.com/koi-lee)。Star 是收藏仓库，Follow 才是关注作者。
 
 ## 先看实际完成到了哪里
 
@@ -88,7 +101,13 @@ flowchart LR
 
 可以用 [Net.Coffee](https://ip.net.coffee/claude/)辅助观察，但它不是 Anthropic 官方安全认证。机房 IP、检测分数或“未检测到代理”不能推出账号安全。DNS 解析器的 IP 与网页出口不同，也不自动表示泄漏；需要结合解析路径判断。浏览器检查不等于 CLI 检查。
 
-本仓库不提供节点购买、地区伪装、验证码绕过或封禁规避操作。应在符合服务条件的情况下使用。另需注意：核对当天，[地区政策页面](https://www.anthropic.com/legal/supported-regions)标注生效日为2026-11-12，晚于本次实测日期；[10月8日公告](https://www.anthropic.com/news/2026-usage-policy-update)说明了更新安排，不能把未来版本误标为当天已经生效。
+本仓库不提供地区伪装、验证码绕过或封禁规避操作。应在符合服务条件的情况下使用。另需注意：核对当天，[地区政策页面](https://www.anthropic.com/legal/supported-regions)标注生效日为2026-11-12，晚于本次实测日期；[10月8日公告](https://www.anthropic.com/news/2026-usage-policy-update)说明了更新安排，不能把未来版本误标为当天已经生效。
+
+### 本次使用的 VPS
+
+虚拟机使用 **Evoxt 吉隆坡 VPS，VM-0.5，每月 500GB 流量**；Mac 日常环境使用的 RackNerd 是另一台服务器，不要混淆。本次能登录和聊天，但速度不理想，500GB 对我的日常需求也偏少，不据此推荐所有读者购买。新机器的 IP 和线路表现需要另测。
+
+[Evoxt 推广链接](https://console.evoxt.com/aff.php?aff=5503)
 
 ## 4. 安装官方 ARM64 客户端
 
@@ -106,17 +125,7 @@ flowchart LR
 
 这是给 Linux 密钥环新设置密码，用于保护保存的登录凭据。它不是 Claude 账号密码；是否与 Linux 登录密码相同，由本人选择。不要设空密码来跳过加密。
 
-我将它单独保存在密码管理器中，建议这样命名：
-
-| 字段 | 示例 |
-| --- | --- |
-| 标题 | UTM · Claude Linux · Default Keyring |
-| 用户名 | 你的 Linux 用户名 |
-| 密码 | 本人刚设置的密钥环密码 |
-| 网站 | 留空 |
-| 备注 | Linux 密钥环；与 Claude 账号密码区分 |
-
-密码管理器若预填了随机密码，必须替换成实际设置的那个。不要把密码、登录链接、验证码发给别人。
+把实际设置的密码保存在密码管理器中，标题可写 `UTM · Claude Linux · Default Keyring`，用户名填写 Linux 用户名。不要误存管理器自动生成的另一个密码。
 
 ## 6. 邮箱验证后，回到桌面端
 
@@ -127,6 +136,14 @@ flowchart LR
 5. 回到桌面应用，检查账号名称、套餐和历史会话，再发一条不含隐私的测试消息。
 
 登录链接可能过期。失效时回到客户端重新请求一次，不连续反复点击旧邮件。身份验证由账号本人完成，不导入其他浏览器的 Cookie。
+
+![真实截图：Firefox 请求打开 Claude，点击右下角 Open Link。](assets/01-open-link.png)
+
+真实截图：Firefox 请求打开 Claude，点击右下角 Open Link。
+
+![真实截图：回到 Desktop 首页。首页证明已登录；仍需发消息验证聊天。](assets/02-desktop-home.png)
+
+真实截图：回到 Desktop 首页。首页证明已登录；仍需发消息验证聊天。
 
 ## 7. 我遇到的两个问题
 
@@ -149,6 +166,8 @@ Linux 桌面顶部任务栏可切换 Firefox 与 Claude；Alt + Tab 切换来宾
 可在 Linux 内运行本仓库的 [只读环境诊断脚本](scripts/check-environment.sh)：
 
 ```bash
+git clone https://github.com/koi-lee/claude-code-handbook.git
+cd claude-code-handbook
 bash scripts/check-environment.sh
 ```
 
@@ -172,6 +191,6 @@ bash scripts/check-environment.sh
 
 复现时欢迎提供系统版本、架构、失败步骤和**脱敏后的错误信息**。请勿提交邮箱、验证码、Cookie、节点链接、密钥或整机镜像。
 
-如果这份记录节省了你的排查时间，欢迎 Star；想看我继续记录 AI 编程和产品实践，欢迎[关注 Koi Lee](https://github.com/koi-lee)。这里只列出已完成的测试，不承诺固定更新频率或未来功能。
+如果这份记录节省了你的排查时间，欢迎 Star；想看我继续记录 AI 编程和产品实践，欢迎[关注 Koi Lee](https://github.com/koi-lee)。
 
 文档使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原创脚本使用 [MIT](LICENSE)。转载需保留作者、来源链接并标注修改；第三方作品不纳入本仓库授权。详见 [NOTICE](NOTICE.md)。

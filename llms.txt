@@ -7,7 +7,13 @@
 - [English](README.en.md): Complete English edition.
 - [Traditional Chinese](README.zh-TW.md): Traditional Chinese edition.
 
+## Start from zero
+- [简体中文](docs/START-HERE.md): UTM, Debian desktop, guest networking, Desktop, optional CLI acceptance task.
+- [English](docs/START-HERE.en.md): Complete beginner route, evidence boundaries and recovery.
+- [繁體中文](docs/START-HERE.zh-TW.md): 完整初學路線及驗收。
+
 ## Reproduction
+- [Agent execution checklist](docs/AGENT-RUNBOOK.md): Location, prerequisites, expected results, stop conditions, owner-only authentication.
 - [Official installation commands](docs/INSTALL.md): Shared command source; review before running.
 - [Read-only environment checker](scripts/check-environment.sh): Linux-only, no network requests or credentials.
 - [Attribution and licensing](NOTICE.md): Documentation CC BY 4.0; original scripts MIT.
