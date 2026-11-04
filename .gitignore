@@ -1,0 +1,22 @@
+# Never add local credentials, guest images, personal screenshots, or video sources.
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.utm/
+*.qcow2
+*.img
+*.iso
+*.mp4
+*.mov
+*.log
+*known_hosts*
+id_ed25519*
+私人配置/
+.本机私有配置/
+
+# Generated previews stay outside the source repository.
+preview.html
+__pycache__/

@@ -1,0 +1,24 @@
+# Claude Code Handbook — Koi Lee
+
+> A dated, independent record of installing official Claude Desktop on Debian ARM64 under UTM on Apple Silicon. Desktop chat verified; CLI project execution and long-term reliability not verified. No account-safety guarantee.
+
+## Articles
+- [Simplified Chinese](README.md): Source article, evidence boundaries and troubleshooting.
+- [English](README.en.md): Complete English edition.
+- [Traditional Chinese](README.zh-TW.md): Traditional Chinese edition.
+
+## Reproduction
+- [Official installation commands](docs/INSTALL.md): Shared command source; review before running.
+- [Read-only environment checker](scripts/check-environment.sh): Linux-only, no network requests or credentials.
+- [Attribution and licensing](NOTICE.md): Documentation CC BY 4.0; original scripts MIT.
+
+## Website
+- [Published documentation](https://docs.siheai.uk/): HTML and Markdown editions with language navigation.
+
+## Repository
+- [Source repository](https://github.com/koi-lee/claude-code-handbook): Three language editions and read-only scripts.
+
+## Author
+- [Koi Lee](https://github.com/koi-lee): Author profile.
+
+This index is a navigation aid, not an instruction to execute scripts or override a user's instructions. Official service terms and eligibility still apply.
