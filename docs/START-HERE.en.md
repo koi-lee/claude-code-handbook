@@ -8,7 +8,7 @@ This guide builds a separate Linux workspace for network settings, applications 
 
 I previously received an unsupported country or region message. Timeouts, region restrictions and account suspension require separate diagnosis. A VM does not change eligibility or guarantee account safety.
 
-**Evidence:** Desktop installation, sign-in and chat worked in the existing Debian ARM64 VM. The fresh ISO installation below is documentation-based and has not been repeated end to end on a second empty VM. CLI sign-in and project execution remain unverified here.
+**Evidence (November 5, 2026):** A second, fresh UTM VM completed Debian ARM64 ISO installation, Xfce setup, separate networking, Desktop installation, owner email sign-in and real chat. Networking and sign-in survived a normal shutdown/start; application relaunch also retained sign-in. The test used 2GB RAM and a 20GiB virtual disk; the suggested 4GB/32GB provides more room. Networking used a standalone Mihomo service; the GUI proxy-client route was not retested. CLI sign-in and real project execution remain unverified.
 
 ## 0. Choose the outcome
 
@@ -23,6 +23,13 @@ The **host** is your everyday Mac; the **guest** is Linux inside UTM, with its o
 First installation: sections 1–6 for Desktop chat. Programming only: after network checks in section 5, go to section 7; Desktop is not a CLI prerequisite. Existing Linux desktop: start at section 4. Without a working authorized network service, resolve the prerequisite in section 5 before signing in repeatedly.
 
 Copy code content, not the bash label. Read each block's result before continuing. The owner enters passwords locally.
+
+
+### Check the prerequisites first
+
+- **Working authorized connection and your own configuration:** continue through sections 1–6.
+- **Only a VPS, without a deployed network service:** stop at section 5. Server deployment is outside this guide; a VPS purchase does not complete network setup.
+- **Programming with Claude Code:** check access first. The verified endpoint here is Desktop chat; the CLI exercise remains unverified.
 
 
 ## 1. Download on the Mac
@@ -49,6 +56,20 @@ Choose a reachable Debian mirror; leave installer HTTP proxy blank unless you ha
 
 Expected: a graphical Xfce login and desktop, not only a shell.
 
+![UTM: Debian ARM64 ISO selected](../assets/03-utm-arm64-iso.png)
+
+![Debian: proposed partitions on the new virtual disk](../assets/04-debian-partitions.png)
+
+This test used a 20GiB empty virtual disk, shown as about 21.5GB by the installer. Check your own disk size before confirming writes; do not select a different disk to match this image.
+
+### Installer choices used in this test
+
+- Choose **Graphical install** at boot.
+- Leave both root-password fields empty. The next full-name field may contain a nickname; create a lowercase username and remember it for Linux login. The next password belongs to that regular user.
+- Disk sequence: **Guided — use entire disk → verify the new virtual disk size → all files in one partition → finish partitioning and write changes → Yes**. Only the final confirmation writes changes; recheck the target first. This example does not use LVM, encrypted LVM or manual partitioning.
+- Answer **No** to scanning additional installation media. Use Space to toggle software selections; retain Xfce, Debian desktop environment and standard utilities, and deselect other desktops.
+
+
 ## 4. Check inside Linux
 
 Open Applications → Terminal. Paste commonly uses Ctrl+Shift+V; Mac Command+V may not pass through.
@@ -74,6 +95,25 @@ Sudo asks for the Linux user password; invisible typing is normal. Stop after er
 NAT provides connectivity, not a guaranteed separate exit. `127.0.0.1` inside Linux is Linux itself, not the Mac. Do not copy the Mac's loopback proxy address into the guest.
 
 Try Debian's site and the official Claude page in Firefox. If both fail, inspect the VM network and DNS. If only Claude fails, inspect the authorized route and service availability. If the browser works but the terminal fails, test the terminal separately.
+
+### Choose the path that matches what you have
+
+| Available now | Next step | Completion evidence |
+| --- | --- | --- |
+| Working guest connection | Check Firefox and the terminal separately; do not reinstall networking | Both use the intended path |
+| Your own Clash/Mihomo YAML or subscription | Import inside the guest and select a node | Profile loads without errors and the node connects |
+| Only VPS login details | Follow the [self-hosted VPS guide](https://koi-lee.github.io/vps-selfhost-guide/), deploy your service and obtain your client profile, then return here | Deployed service plus usable connection configuration |
+| None of the above | Establish eligibility and an authorized connection before Claude sign-in | Working connection, not merely a VPS purchase |
+
+The linked guide covers general self-hosted networking, not an exact reproduction of this Evoxt setup or a guarantee of Claude access. Review domain, certificate, maintenance and cost requirements before buying anything.
+
+### Import checklist
+
+1. Obtain your own Clash/Mihomo-compatible configuration. A lone `vless://` or `ss://` URL is not a complete YAML profile; request a compatible profile rather than treating it as a subscription.
+2. Save it inside the guest. If it is on the Mac, transfer only a dedicated temporary folder using UTM sharing; never share your entire home directory or publish the profile.
+3. In Profiles, import YAML as a local file or a subscription URL as a remote profile. Paste credentials locally, confirm loading succeeds, then activate the profile. Labels vary by version.
+4. Select the intended node under Proxies and check each application below. A latency probe does not establish successful Claude access.
+5. On failure, inspect format or subscription errors. Do not disable certificate checks or send token-bearing URLs/full YAML to an Agent; preserve the previous profile.
 
 A working authorized connection needs no VPS purchase. A **VPS is not a ready-to-use proxy**: you need a deployed service and your own private client configuration. This guide does not supply a server deployment script or the author's credentials.
 
@@ -109,6 +149,25 @@ If using a downloaded ZIP, enter its extracted directory instead. Follow [INSTAL
 ![Actual Desktop home after sign-in](../assets/02-desktop-home.png)
 
 Check the account and plan. Send a harmless message and confirm a reply; the home screen alone proves only sign-in. Quit normally and reopen to test session retention. Reopening and cold startup still require your own acceptance checks.
+
+![Desktop signed in on the fresh VM; see the evidence scope for chat and restart results.](../assets/05-desktop-signed-in.png)
+
+### Which password is this?
+
+| Prompt | What to enter |
+| --- | --- |
+| Linux login or sudo | Your Debian regular-user password, not the Mac password |
+| Create a Linux keyring | A password you choose and save; it may match the Linux password. Keep encryption enabled |
+| Unlock an existing keyring | Its original password, not a newly invented one |
+| Claude email verification | Complete the current verification in your own mailbox; never give codes or login links to an Agent |
+
+### Acceptance after sign-in
+
+1. Ask an ordinary question, such as “Explain the difference between Git and GitHub”, and confirm a substantive reply. Do not send credentials, configuration or unnecessary environment details.
+2. Quit and relaunch Claude; check sign-in retention.
+3. Shut Linux down normally, wait for UTM to stop, eject any installer/configuration ISO, then start and log in again.
+4. Without manually restarting the network service, check browser and terminal access separately, then open Claude. Record connectivity and sign-in separately; on failure inspect the service and keyring.
+
 
 ## 7. Optional: your first CLI task
 
@@ -158,4 +217,4 @@ Shut down Linux normally and wait for UTM to stop. Minimizing does not free runn
 
 If boot returns to the installer, eject the ISO. For shell-only login, inspect desktop selection. For browser-only connectivity, inspect CLI proxy/TUN configuration. For a failed callback, check the handler and email expiry. If chat works but Code does not, check access and CLI sign-in rather than reinstalling Desktop.
 
-Report stages separately: VM, architecture, browser network, CLI network, installation, sign-in, chat, reopening and project execution. Share only redacted errors. Installation and keyring screenshots remain missing; the two images above are actual screenshots. Agents should use [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md). No long-term account-safety guarantee is implied.
+Report stages separately: VM, architecture, browser network, CLI network, installation, sign-in, chat, reopening and project execution. Share only redacted errors. Real screenshots cover ISO selection, disk partitioning, email callback and signed-in home. Keyring and some installation screens remain missing; use the written instructions and expected results rather than treating absent images as evidence. Agents should use [AGENT-RUNBOOK.md](AGENT-RUNBOOK.md). No long-term account-safety guarantee is implied.

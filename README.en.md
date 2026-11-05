@@ -13,7 +13,7 @@ A practical record of setting up Claude tools, starting with a separate Linux wo
 **Apple Silicon Mac · UTM · Debian ARM64 · official Claude Desktop Linux beta**
 
 By [Koi Lee / Koi的AI转型手记](https://github.com/koi-lee)
-Test record: November 4, 2026
+Test record: November 4, 2026; fresh VM rerun: November 5, 2026
 
 I use my Mac for everyday work and development. When using Claude in mainland China, I encountered a message saying that my country or region was not supported. I then started managing Claude in a separate environment, reducing overlap with existing Mac proxy settings, browser sessions and development configuration.
 
@@ -54,7 +54,9 @@ For CLI programming, continue to [Start from zero, section 7](docs/START-HERE.en
 | Plan | Free in the screenshot; no paid upgrade completed |
 | Claude Code CLI | 2.1.308 installed; CLI login and real project execution not verified in this run |
 | Cowork | /dev/kvm absent; virtualization requirements not met |
-| Session persistence after relaunch | Not yet verified |
+| Session persistence | Retained after quitting/relaunching and after a normal shutdown/start on the fresh VM |
+| Fresh VM rerun | Debian 13.7.0 ARM64, Xfce, 2GB RAM, 20GiB virtual disk; Desktop installation, sign-in and real chat passed |
+| Network after restart | Service started automatically; IPv4 HTTPS used the existing Evoxt Malaysia exit. Full IPv6 leak testing remains unverified |
 | Long-term reliability | Not yet verified |
 
 Versions describe this test, not a promise about the latest release. This record does not establish successful Code or Cowork operation.
@@ -190,3 +192,6 @@ When reporting a problem, include OS, architecture, failing step, and a redacted
 If this saved you debugging time, Star it. For my AI coding and product experiments, [follow Koi Lee](https://github.com/koi-lee).
 
 Documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original scripts: [MIT](LICENSE). Preserve attribution and indicate changes when reusing the article. Third-party works are excluded; see [NOTICE](NOTICE.md).
+
+
+![Signed-in home on the fresh VM. This image proves sign-in only; chat and restart results are recorded in the table above.](assets/05-desktop-signed-in.png)

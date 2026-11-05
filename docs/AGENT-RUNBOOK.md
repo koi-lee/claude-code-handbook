@@ -64,3 +64,22 @@ Read the actual output after each block. Do not run subsequent blocks after an e
 Report installation, sign-in, chat, reopening, and CLI project work separately as passed, failed, or untested. Record OS, architecture, package version and date. No screenshots of credentials or emails.
 
 分别记录安装、登录、聊天、退出重开和 CLI 项目任务的通过／失败／未测状态，附系统、架构、版本与日期。截图不含凭据或邮件内容。
+
+
+## Verification update / 验证更新 — 2026-11-05
+
+A second fresh ARM64 VM passed ISO-to-Xfce installation, Desktop email sign-in and real chat. App relaunch and a normal shutdown/start retained sign-in; the network service resumed automatically and IPv4 HTTPS used the existing exit. Actual resources: 2GB RAM / 20GiB disk. GUI proxy setup, full IPv6 leak testing, CLI authentication/project execution and Cowork remain unverified. Do not copy private node configuration or infer CLI access from a Free Desktop account.
+
+第二台空白机已复跑至 Desktop 真实聊天，并通过重开与正常关机再开机检查。GUI 代理配置、完整 IPv6 泄漏检查、CLI 登录/项目任务和 Cowork 仍未验收。测试用普通问题，不在消息里提交配置、凭据或不必要的环境信息。
+
+
+## Reader checkpoints / 小白交接点
+
+Before VM creation, confirm the owner already has the network service/configuration required by section 5. A VPS alone is insufficient; do not claim this guide covers server deployment. At the installer, distinguish full name, username, user password and root password; the tested sudo route leaves both root-password fields blank. Confirm the new disk before writing partitions. After Desktop chat, separately verify app relaunch, normal shutdown/start, automatic network restoration and retained sign-in. Use an ordinary question for chat acceptance; do not ask the model to declare success.
+
+先确认网络前提；没有配置就停在网络阶段，不自行购买。磁盘写入由本人核对授权，密码与邮箱验证由本人完成。每阶段记录观察到的结果，不把文档预期、首页、第三方评分或模型复读当成完整验收。
+
+
+## Network handoff / 网络交接
+
+Classify the starting state: working guest connection, private compatible profile, VPS only, or no service. For VPS-only readers, the linked general deployment guide is a separate workflow; do not claim its completion from this article or assume Evoxt-specific equivalence. For imports, distinguish a complete YAML profile, a subscription URL and a single-node URI. Never collect the private profile in chat. Verify browser, terminal, intended exit and post-start recovery separately; a node latency probe is not Claude authentication evidence.

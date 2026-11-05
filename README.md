@@ -13,7 +13,7 @@
 **Apple Silicon Mac · UTM · Debian ARM64 · 官方 Claude Desktop Linux 测试版**
 
 作者：[Koi的AI转型手记 / Koi Lee](https://github.com/koi-lee)
-实测记录日期：2026-11-04
+实测记录日期：2026-11-04；全新虚拟机复跑：2026-11-05
 
 我的日常工作和开发都在 Mac 上。在大陆使用 Claude 时，我曾遇到“所在国家或地区不受支持”的提示。这让我开始单独管理 Claude 的使用环境，避免与 Mac 已有的网络代理、浏览器状态和开发配置混在一起。
 
@@ -56,7 +56,9 @@
 | 账号套餐 | 截图为 Free；没有完成付费升级 |
 | Claude Code CLI | 2.1.308 已安装；本轮未完成 CLI 登录及真实项目任务 |
 | Cowork | 来宾没有 /dev/kvm，不满足所需虚拟化条件 |
-| 重开后保留登录 | 待验证 |
+| 重开后保留登录 | 新验证机退出重开及正常关机再开机后，均保留登录 |
+| 全新虚拟机复跑 | Debian 13.7.0 ARM64、Xfce、2GB 内存、20GiB 虚拟盘；Desktop 安装、登录和真实聊天通过 |
+| 重启后网络 | 代理服务自动运行，IPv4 HTTPS 请求仍经原 Evoxt 马来西亚出口；未完成完整 IPv6 泄漏验收 |
 | 多天、多网络下稳定性 | 待验证 |
 
 版本仅记录这次测试，不表示读者安装时仍是最新版。本文没有声称验证了 Claude Code 编程、Cowork 或长期账号安全。
@@ -194,3 +196,6 @@ bash scripts/check-environment.sh
 如果这份记录节省了你的排查时间，欢迎 Star；想看我继续记录 AI 编程和产品实践，欢迎[关注 Koi Lee](https://github.com/koi-lee)。
 
 文档使用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，原创脚本使用 [MIT](LICENSE)。转载需保留作者、来源链接并标注修改；第三方作品不纳入本仓库授权。详见 [NOTICE](NOTICE.md)。
+
+
+![新验证机登录后的首页。该图只证明登录；真实聊天与重启后的结果见上方验收表。](assets/05-desktop-signed-in.png)
