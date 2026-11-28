@@ -8,6 +8,8 @@
 
 **当前实测范围**：本仓库首篇记录覆盖 Claude Desktop 在 UTM Debian ARM64 中的安装、邮箱登录与聊天。Claude Code CLI 已安装，但真实项目任务尚未验证；仓库名不代表这些能力已全部验收。
 
+**订阅实测**：[iPhone 开通 Claude Pro、完成 Persona 身份验证，并在 UTM 确认 Pro 权益](docs/IOS-PRO-VERIFICATION.md)。
+
 ## 首篇实测：Mac UTM 中安装 Claude Desktop
 
 **Apple Silicon Mac · UTM · Debian ARM64 · 官方 Claude Desktop Linux 测试版**
