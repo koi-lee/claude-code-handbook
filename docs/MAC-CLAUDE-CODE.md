@@ -21,22 +21,7 @@ Claude Code CLI 是在终端里使用的 Claude。下面的命令都在你选定
 
 ### Claude Code 使用流程图
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 24, "rankSpacing": 24, "padding": 8}}}%%
-flowchart TD
-    A{在哪里使用？} -->|直接使用| M[常用 Mac 账号]
-    A -->|先试几天| V[UTM 虚拟机内]
-    M --> N[步骤一 · 连接节点]
-    V --> N
-    N --> C{Firefox 和终端出口都符合预期？}
-    C -->|否| F[检查节点、代理端口和 Firefox 设置]
-    F --> C
-    C -->|是| S[步骤二 · 登录 Claude，确认账号有 CLI 权益]
-    S --> T[步骤三 · 安装并启动 CLI，用同一账号授权]
-    T --> Q[在 Claude Code 输入框发送「请只回复 OK」]
-    Q --> R[收到 OK，当前环境验证通过]
-    R -.->|从 UTM 转到常用 Mac 时重新验证| M
-```
+![Claude Code 使用流程：选择 Mac 或 UTM，预检出口、确认权益、安装授权并验证首次回复](../assets/mac-claude-code/flow.svg)
 
 ### 步骤一：准备 VPS 和网络连接
 
