@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
+## Latest guide · compiled December 30, 2026
+
+[**Using Claude Code on a Mac (Simplified Chinese)**](docs/MAC-CLAUDE-CODE.md) covers native Mac and UTM routes, installation, authentication and a first response. [Public network verification record (Simplified Chinese)](docs/NETWORK-VERIFICATION.md). [Download PDF](docs/MAC-CLAUDE-CODE.pdf).
+
+Mac CLI sign-in and a first response were verified on December 3; a minimal UTM request after restarting the proxy client was verified on December 21. December 27 routing checks are recorded separately for Mac, OPPO and iPhone; the UTM routing update remains deferred. Real project file tasks and long-term reliability remain unverified. The November Desktop article below is a historical record, not the latest CLI status.
+
 [**Start from zero**](docs/START-HERE.en.md) · [Read online](https://docs.siheai.uk/en/) · [Installation commands](docs/INSTALL.md) · [Read-only environment check](scripts/check-environment.sh)
 
 A practical record of setting up Claude tools, starting with a separate Linux workspace on an Apple Silicon Mac. For readers who want reproducible steps, troubleshooting, and a clear distinction between the different tools.

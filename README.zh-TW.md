@@ -2,6 +2,12 @@
 
 [简体中文](README.md) · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
+## 最新教學 · 2026-12-30 整理
+
+[**新手如何在 Mac 使用 Claude Code（簡體中文）**](docs/MAC-CLAUDE-CODE.md)：Mac 與 UTM 路線、安裝授權、首次回覆與複驗。[公開網路複驗記錄（簡體中文）](docs/NETWORK-VERIFICATION.md)。 [下載 PDF](docs/MAC-CLAUDE-CODE.pdf)。
+
+12 月 3 日已在 Mac 完成 CLI 授權與首次回覆；12 月 21 日已在 UTM 複驗代理客戶端重啟後的最小請求。12 月 27 日的 Mac、OPPO、iPhone 分流結果分別記錄，UTM 分流更新暫緩。實際專案檔案任務與長期穩定性仍未驗收。下方保留 11 月 Desktop 歷史文章，不代表最新 CLI 狀態。
+
 [**從零開始：完整安裝路線**](docs/START-HERE.zh-TW.md) · [線上閱讀](https://docs.siheai.uk/zh-tw/) · [安裝指令](docs/INSTALL.md) · [唯讀環境檢查](scripts/check-environment.sh)
 
 從 Mac 上的獨立 Linux 工作臺開始，記錄 Claude 工具的安裝、設定與使用證據。提供給希望分清工具入口、重現步驟並排查問題的讀者。

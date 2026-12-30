@@ -2,6 +2,11 @@
 
 > A dated, independent record of installing official Claude Desktop on Debian ARM64 under UTM on Apple Silicon. Desktop chat verified; CLI project execution and long-term reliability not verified. No account-safety guarantee.
 
+## Latest CLI guide
+- [Mac and UTM CLI guide (Simplified Chinese)](docs/MAC-CLAUDE-CODE.md): December 3 first response, December 21 restart check; compiled December 30, 2026.
+- [Public network verification](docs/NETWORK-VERIFICATION.md): December 27 routing results by device and unverified boundaries.
+- [Download the Mac CLI guide PDF](docs/MAC-CLAUDE-CODE.pdf): Same public guide, with a text summary of the flowchart for print.
+
 ## Articles
 - [Simplified Chinese](README.md): Source article, evidence boundaries and troubleshooting.
 - [English](README.en.md): Complete English edition.
